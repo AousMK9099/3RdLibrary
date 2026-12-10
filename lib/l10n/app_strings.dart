@@ -24,6 +24,10 @@ class AppStrings {
   String searchingFor(String query) {
     return isArabic ? 'جارٍ البحث عن: $query' : 'Searching for: $query';
   }
+
+  String searchResultsFor(String query) {
+    return isArabic ? 'نتائج البحث عن "$query"' : 'Search Results for "$query"';
+  }
 }
 
 const Map<String, String> _arabicTranslations = {
@@ -47,6 +51,8 @@ const Map<String, String> _arabicTranslations = {
   'Orders': 'الطلبات',
   'Recent': 'عمليات البحث الأخيرة',
   'No recent searches': 'لا توجد عمليات بحث سابقة',
+  'Search Results': 'نتائج البحث',
+  'No books found.': 'لم يتم العثور على كتب.',
   'Tags': 'التصنيفات',
   'No books in your wishlist yet.': 'لا توجد كتب في قائمة أمنياتك بعد.',
   'This feature will be available when account services are connected.':

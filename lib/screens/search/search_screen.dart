@@ -1,9 +1,16 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_strings.dart';
+import '../../models/book.dart';
+import 'search_results_screen.dart';
 
 class SearchScreen extends StatefulWidget {
-  const SearchScreen({super.key});
+  const SearchScreen({
+    super.key,
+    this.searchResults = const [],
+  });
+
+  final List<Book> searchResults;
 
   @override
   State<SearchScreen> createState() => _SearchScreenState();
@@ -34,9 +41,10 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   String _buildSearchQuery() {
-    return [..._selectedTags, _searchController.text.trim()]
-        .where((part) => part.isNotEmpty)
-        .join(' ');
+    return [
+      ..._selectedTags,
+      _searchController.text.trim(),
+    ].where((part) => part.isNotEmpty).join(' ');
   }
 
   void _submitSearch() {
@@ -48,6 +56,15 @@ class _SearchScreenState extends State<SearchScreen> {
       _recentSearches.insert(0, query);
       _searchQuery = query;
     });
+
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (context) => SearchResultsScreen(
+          query: query,
+          books: widget.searchResults,
+        ),
+      ),
+    );
   }
 
   void _loadRecentSearch(String query) {
