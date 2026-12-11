@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_strings.dart';
 import '../../models/book.dart';
 import '../wishlist/wishlist_screen.dart';
 
@@ -10,6 +11,8 @@ class BookDetailsScreen extends StatefulWidget {
     this.author = 'Monica Heisey',
     this.coverImageUrl,
     this.price = '299/-',
+    this.priceAmount = 299,
+    this.onAddToCart,
     this.pages = 208,
     this.stock = 'In Stock',
     this.onWishlistChanged,
@@ -20,6 +23,8 @@ class BookDetailsScreen extends StatefulWidget {
   final String author;
   final String? coverImageUrl;
   final String price;
+  final double priceAmount;
+  final bool Function(Book book)? onAddToCart;
   final int pages;
   final String stock;
   final String description;
@@ -197,12 +202,34 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
                   Expanded(
                     child: FilledButton.icon(
                       onPressed: () {
+                        final added =
+                            widget.onAddToCart?.call(
+                              Book(
+                                title: widget.title,
+                                author: widget.author,
+                                coverImageUrl:
+                                    widget.coverImageUrl ??
+                                    'https://via.placeholder.com/200x300',
+                                price: widget.priceAmount,
+                              ),
+                            ) ??
+                            false;
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Added to your cart')),
+                          SnackBar(
+                            content: Text(
+                              AppStrings.of(context).text(
+                                added
+                                    ? 'Added to your cart'
+                                    : 'This book is already in your cart.',
+                              ),
+                            ),
+                          ),
                         );
                       },
                       icon: const Icon(Icons.shopping_cart_outlined),
-                      label: Text('Add to Cart  |  ${widget.price}'),
+                      label: Text(
+                        '${AppStrings.of(context).text('Add to Cart')}  |  ${widget.price}',
+                      ),
                       style: FilledButton.styleFrom(
                         minimumSize: const Size.fromHeight(52),
                         shape: RoundedRectangleBorder(

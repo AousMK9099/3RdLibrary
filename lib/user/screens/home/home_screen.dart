@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_strings.dart';
+import '../../models/book.dart';
 import '../../widgets/horizontal_book_list.dart';
 import '../books/book_details_screen.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, this.onAddToCart});
+
+  final bool Function(Book book)? onAddToCart;
 
   static const List<String> _categories = [
     'Fiction',
@@ -57,6 +60,7 @@ class HomeScreen extends StatelessWidget {
                 title: title,
                 author: author,
                 coverImageUrl: imageUrl,
+                onAddToCart: onAddToCart,
               ),
             ),
           );
