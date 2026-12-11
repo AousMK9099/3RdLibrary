@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
-import 'screens/auth/login_screen.dart';
+import 'user/screens/auth/login_screen.dart';
 
 void main() {
   runApp(const MyApp());
