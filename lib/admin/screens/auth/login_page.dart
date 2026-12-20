@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+
 import '../../../core/app_state.dart';
 import '../../strings/strings.dart';
-import '../../../user/user_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -55,11 +55,16 @@ class _LoginPageState extends State<LoginPage> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.local_library,
-                      size: 80, color: Theme.of(context).colorScheme.primary),
+                  Icon(
+                    Icons.local_library,
+                    size: 80,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
                   const SizedBox(height: 12),
-                  Text(context.tr('login'),
-                      style: Theme.of(context).textTheme.headlineSmall),
+                  Text(
+                    context.tr('login'),
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
                   const SizedBox(height: 24),
                   TextFormField(
                     controller: _phone,
@@ -69,8 +74,9 @@ class _LoginPageState extends State<LoginPage> {
                       prefixIcon: const Icon(Icons.phone),
                       border: const OutlineInputBorder(),
                     ),
-                    validator: (v) =>
-                        (v == null || v.trim().isEmpty) ? context.tr('required') : null,
+                    validator: (v) => (v == null || v.trim().isEmpty)
+                        ? context.tr('required')
+                        : null,
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
@@ -81,12 +87,15 @@ class _LoginPageState extends State<LoginPage> {
                       prefixIcon: const Icon(Icons.lock),
                       border: const OutlineInputBorder(),
                       suffixIcon: IconButton(
-                        icon: Icon(_hide ? Icons.visibility : Icons.visibility_off),
+                        icon: Icon(
+                          _hide ? Icons.visibility : Icons.visibility_off,
+                        ),
                         onPressed: () => setState(() => _hide = !_hide),
                       ),
                     ),
-                    validator: (v) =>
-                        (v == null || v.isEmpty) ? context.tr('required') : null,
+                    validator: (v) => (v == null || v.isEmpty)
+                        ? context.tr('required')
+                        : null,
                     onFieldSubmitted: (_) => _submit(),
                   ),
                   const SizedBox(height: 20),
@@ -94,19 +103,14 @@ class _LoginPageState extends State<LoginPage> {
                     width: double.infinity,
                     height: 48,
                     child: FilledButton(
-                        onPressed: _submit, child: Text(context.tr('login_btn'))),
+                      onPressed: _submit,
+                      child: Text(context.tr('login_btn')),
+                    ),
                   ),
                   const SizedBox(height: 12),
-                  Text(context.tr('demo_hint'),
-                      style: Theme.of(context).textTheme.bodySmall),
-                  const SizedBox(height: 8),
-                  TextButton(
-                    onPressed: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => const UserPage()),
-                    ),
-                    child: Text(context.tr('not_admin'),
-                        textAlign: TextAlign.center),
+                  Text(
+                    context.tr('demo_hint'),
+                    style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ],
               ),

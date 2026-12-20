@@ -86,8 +86,6 @@ class _OtpScreenState extends State<OtpScreen> {
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(
           builder: (_) => MainLayout(
-            isDarkMode: widget.isDarkMode,
-            locale: widget.locale,
             onThemeModeChanged: widget.onThemeModeChanged,
             onLocaleChanged: widget.onLocaleChanged,
           ),

@@ -14,32 +14,40 @@ class ShelfListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Material(
-      color: const Color(0xFFCBD2DA),
-      borderRadius: BorderRadius.circular(12),
+      color: colorScheme.surface,
+      elevation: 4,
+      shadowColor: colorScheme.primary.withValues(alpha: 0.16),
+      borderRadius: BorderRadius.circular(20),
       child: InkWell(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(20),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           child: Row(
             children: [
               CircleAvatar(
-                radius: 16,
-                backgroundColor: Colors.black,
-                child: Icon(leadingIcon, color: Colors.white, size: 18),
+                radius: 24,
+                backgroundColor: colorScheme.primaryContainer,
+                child: Icon(
+                  leadingIcon,
+                  color: colorScheme.primary,
+                  size: 23,
+                ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 14),
               Expanded(
                 child: Text(
                   name,
-                  style: const TextStyle(fontSize: 12, color: Colors.black),
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
               const Icon(
-                Icons.play_arrow,
-                color: Colors.black,
-                size: 30,
+                Icons.arrow_forward_ios_rounded,
+                size: 17,
               ),
             ],
           ),

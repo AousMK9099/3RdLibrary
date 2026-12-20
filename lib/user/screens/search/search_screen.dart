@@ -118,15 +118,26 @@ class _SearchScreenState extends State<SearchScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    constraints: const BoxConstraints(minHeight: 46),
+                    constraints: const BoxConstraints(minHeight: 50),
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                     decoration: BoxDecoration(
                       color: theme.colorScheme.surface,
                       border: Border.all(
-                        color: theme.colorScheme.onSurface,
+                        color: theme.colorScheme.primary.withValues(
+                          alpha: 0.35,
+                        ),
                         width: 1.4,
                       ),
                       borderRadius: BorderRadius.circular(26),
+                      boxShadow: [
+                        BoxShadow(
+                          color: theme.colorScheme.primary.withValues(
+                            alpha: 0.1,
+                          ),
+                          blurRadius: 16,
+                          offset: const Offset(0, 6),
+                        ),
+                      ],
                     ),
                     child: Row(
                       children: [
@@ -144,7 +155,9 @@ class _SearchScreenState extends State<SearchScreen> {
                                     children: _selectedTags
                                         .map(
                                           (tag) => InputChip(
-                                            label: Text(strings.category(tag)),
+                                            label: Text(
+                                              strings.category(tag),
+                                            ),
                                             onDeleted: () =>
                                                 _removeSelectedTag(tag),
                                             visualDensity:
@@ -166,7 +179,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                   hintText: strings.text('Search'),
                                   border: InputBorder.none,
                                   isDense: true,
-                                  contentPadding: EdgeInsets.symmetric(
+                                  contentPadding: const EdgeInsets.symmetric(
                                     vertical: 10,
                                   ),
                                 ),
@@ -211,6 +224,10 @@ class _SearchScreenState extends State<SearchScreen> {
                               label: Text(query),
                               backgroundColor: pillColor,
                               side: BorderSide.none,
+                              elevation: 2,
+                              shadowColor: theme.colorScheme.primary.withValues(
+                                alpha: 0.16,
+                              ),
                               visualDensity: VisualDensity.compact,
                               onPressed: () => _loadRecentSearch(query),
                             ),
@@ -236,7 +253,9 @@ class _SearchScreenState extends State<SearchScreen> {
                       return _TagPill(
                         label: strings.category(tag),
                         selected: isSelected,
-                        color: pillColor,
+                        color: isSelected
+                            ? theme.colorScheme.primaryContainer
+                            : pillColor,
                         onTap: () => _toggleTag(tag),
                       );
                     }).toList(),
@@ -273,11 +292,18 @@ class _TagPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final badgeColor = Theme.of(context).colorScheme.onSurface;
+    final colorScheme = Theme.of(context).colorScheme;
+    final badgeColor = selected
+        ? colorScheme.primary
+        : colorScheme.onSurfaceVariant;
 
     return Material(
       color: color,
       borderRadius: BorderRadius.circular(18),
+      elevation: 2,
+      shadowColor: Theme.of(context).colorScheme.primary.withValues(
+        alpha: 0.16,
+      ),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(18),
@@ -298,7 +324,7 @@ class _TagPill extends StatelessWidget {
                 child: Icon(
                   selected ? Icons.check : Icons.add,
                   size: 14,
-                  color: Theme.of(context).colorScheme.surface,
+                  color: colorScheme.surface,
                 ),
               ),
             ],

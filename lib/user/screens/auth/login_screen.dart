@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../admin/layouts/admin_shell.dart';
+import '../../../admin/screens/auth/login_page.dart';
+import '../../../core/app_state.dart';
 import '../../layouts/main_layout.dart';
 import 'otp_screen.dart';
 import 'signup_screen.dart';
@@ -41,8 +44,6 @@ class _LoginScreenState extends State<LoginScreen> {
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(
           builder: (_) => MainLayout(
-            isDarkMode: widget.isDarkMode,
-            locale: widget.locale,
             onThemeModeChanged: widget.onThemeModeChanged,
             onLocaleChanged: widget.onLocaleChanged,
           ),
@@ -274,6 +275,38 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                           ],
                         ),
+                        const SizedBox(height: 8),
+                        TextButton.icon(
+                          onPressed: () => Navigator.of(context).push<void>(
+                            MaterialPageRoute<void>(
+                              builder: (_) => _AdminLoginFlow(
+                                locale: widget.locale,
+                                isDarkMode: widget.isDarkMode,
+                              ),
+                            ),
+                          ),
+                          icon: const Icon(Icons.admin_panel_settings_outlined),
+                          label: const Text('Login as Admin'),
+                          style: TextButton.styleFrom(
+                            foregroundColor: Theme.of(context)
+                                .colorScheme
+                                .primary,
+                            backgroundColor: Theme.of(context)
+                                .colorScheme
+                                .primaryContainer
+                                .withValues(alpha: 0.65),
+                            textStyle: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                            ),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 6,
+                            ),
+                            minimumSize: Size.zero,
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -347,6 +380,50 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _AdminLoginFlow extends StatefulWidget {
+  const _AdminLoginFlow({
+    required this.locale,
+    required this.isDarkMode,
+  });
+
+  final Locale locale;
+  final bool isDarkMode;
+
+  @override
+  State<_AdminLoginFlow> createState() => _AdminLoginFlowState();
+}
+
+class _AdminLoginFlowState extends State<_AdminLoginFlow> {
+  late final AppState _appState;
+
+  @override
+  void initState() {
+    super.initState();
+    _appState = AppState()
+      ..setLanguage(widget.locale.languageCode)
+      ..setDark(widget.isDarkMode);
+  }
+
+  @override
+  void dispose() {
+    _appState.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AppScope(
+      state: _appState,
+      child: AnimatedBuilder(
+        animation: _appState,
+        builder: (context, _) => _appState.loggedIn
+            ? const AdminShell()
+            : const LoginPage(),
+      ),
     );
   }
 }

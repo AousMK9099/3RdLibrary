@@ -10,26 +10,21 @@ class ShelfScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppStrings.of(context);
     return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-        child: Column(
-          children: [
-            ShelfListTile(
-              leadingIcon: Icons.menu_book,
-              name: strings.text('My Books'),
-              onTap: () => _openDestination(
-                context,
-                strings.text('My Books'),
-              ),
-            ),
-            const SizedBox(height: 6),
-            ShelfListTile(
-              leadingIcon: Icons.notifications,
-              name: strings.text('Orders'),
-              onTap: () => _openDestination(context, strings.text('Orders')),
-            ),
-          ],
-        ),
+      body: ListView(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        children: [
+          ShelfListTile(
+            leadingIcon: Icons.menu_book_rounded,
+            name: strings.text('My Books'),
+            onTap: () => _openDestination(context, strings.text('My Books')),
+          ),
+          const SizedBox(height: 14),
+          ShelfListTile(
+            leadingIcon: Icons.notifications_rounded,
+            name: strings.text('Orders'),
+            onTap: () => _openDestination(context, strings.text('Orders')),
+          ),
+        ],
       ),
     );
   }

@@ -52,6 +52,11 @@ class HomeScreen extends StatelessWidget {
   ) {
     return Card(
       clipBehavior: Clip.antiAlias,
+      elevation: 5,
+      shadowColor: Theme.of(
+        context,
+      ).colorScheme.primary.withValues(alpha: 0.18),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       child: InkWell(
         onTap: () {
           Navigator.of(context).push(

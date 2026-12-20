@@ -5,14 +5,10 @@ import '../../l10n/app_strings.dart';
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({
     super.key,
-    required this.isDarkMode,
-    required this.locale,
     required this.onThemeModeChanged,
     required this.onLocaleChanged,
   });
 
-  final bool isDarkMode;
-  final Locale locale;
   final ValueChanged<bool> onThemeModeChanged;
   final ValueChanged<Locale> onLocaleChanged;
 
@@ -24,6 +20,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final strings = AppStrings.of(context);
+    final currentLocale = Localizations.localeOf(context);
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     return ListView(
       padding: const EdgeInsets.all(12),
       children: [
@@ -32,14 +30,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
             children: [
               CircleAvatar(
                 radius: 30,
-                backgroundColor: Colors.transparent,
-                foregroundColor: Theme.of(context).colorScheme.onSurface,
-                child: Icon(Icons.account_circle_outlined, size: 60),
+                backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+                foregroundColor: Theme.of(context).colorScheme.primary,
+                child: const Icon(Icons.account_circle_outlined, size: 48),
               ),
               const SizedBox(width: 16),
               Text(
                 strings.text('Name'),
-                style: Theme.of(context).textTheme.titleLarge,
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ],
           ),
@@ -55,6 +55,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   strings.text('Settings'),
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     fontSize: 25,
+                    fontWeight: FontWeight.w700,
+                    color: Theme.of(context).colorScheme.primary,
                   ),
                 ),
               ),
@@ -65,7 +67,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 icon: Icons.language,
                 title: strings.text('Language'),
                 value: strings.text(
-                  widget.locale.languageCode == 'ar' ? 'Arabic' : 'English',
+                  currentLocale.languageCode == 'ar' ? 'Arabic' : 'English',
                 ),
                 onTap: _selectLanguage,
               ),
@@ -73,7 +75,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 contentPadding: EdgeInsets.zero,
                 secondary: const Icon(Icons.dark_mode_outlined),
                 title: Text(strings.text('Dark mode')),
-                value: widget.isDarkMode,
+                value: isDarkMode,
                 onChanged: widget.onThemeModeChanged,
               ),
               const Divider(),
@@ -138,6 +140,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Future<void> _selectLanguage() async {
+    final currentLocale = Localizations.localeOf(context);
     final selectedLocale = await showModalBottomSheet<Locale>(
       context: context,
       builder: (context) => SafeArea(
@@ -151,7 +154,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     locale.languageCode == 'ar' ? 'Arabic' : 'English',
                   ),
                 ),
-                trailing: widget.locale.languageCode == locale.languageCode
+                trailing: currentLocale.languageCode == locale.languageCode
                     ? const Icon(Icons.check)
                     : null,
                 onTap: () => Navigator.pop(context, locale),
@@ -228,13 +231,27 @@ class _ProfileSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Container(
-      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: colorScheme.primary.withValues(alpha: 0.12),
+            blurRadius: 18,
+            offset: const Offset(0, 6),
+          ),
+        ],
       ),
-      child: child,
+      child: Material(
+        color: colorScheme.surface,
+        borderRadius: BorderRadius.circular(20),
+        clipBehavior: Clip.antiAlias,
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: child,
+        ),
+      ),
     );
   }
 }

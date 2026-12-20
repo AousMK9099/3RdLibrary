@@ -62,6 +62,13 @@ class SearchResultsScreen extends StatelessWidget {
 
                           return Card(
                             clipBehavior: Clip.antiAlias,
+                            elevation: 5,
+                            shadowColor: theme.colorScheme.primary.withValues(
+                              alpha: 0.18,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(18),
+                            ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
@@ -77,7 +84,8 @@ class SearchResultsScreen extends StatelessWidget {
                                         child: Icon(
                                           Icons.menu_book,
                                           size: 48,
-                                          color: theme.colorScheme
+                                          color: theme
+                                              .colorScheme
                                               .onSurfaceVariant,
                                         ),
                                       );
