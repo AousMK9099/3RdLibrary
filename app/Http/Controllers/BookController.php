@@ -43,6 +43,24 @@ class BookController extends Controller
         $book->save();
         return response()->json($book, 201);
     }
+    public function search(Request $request)
+    {
+        $input = $request->input('query');
+        $books = Book::where('name', 'like', '%' . $input . '%')
+            ->orWhere('author', 'like', '%' . $input . '%')
+            ->get();
+        return response()->json($books);
+    }
+
+    public function searchByCategory(Request $request, $categoryId)
+    {
+        $input = $request->input('query');
+        $books = Book::where('category_id', $categoryId)
+            ->where('name', 'like', '%' . $input . '%')
+            ->orWhere('author', 'like', '%' . $input . '%')
+            ->get();
+        return response()->json($books);
+    }
 
     /**
      * Display the specified resource.

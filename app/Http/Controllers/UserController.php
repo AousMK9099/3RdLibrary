@@ -30,7 +30,8 @@ class UserController extends Controller
     {
         $request->validate([
             'phone_number' => ['required', 'string', 'min:8'],
-            'password' => ['required', 'string']
+            'password' => ['required', 'string'],
+            'role' => ['required']
         ]);
         if (Auth::attempt($request->only('phone_number', 'password'))) {
             $user = Auth::user();
