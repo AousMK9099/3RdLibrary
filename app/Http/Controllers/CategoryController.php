@@ -47,7 +47,7 @@ class CategoryController extends Controller
 
         $category->delete();
 
-        return response()->json(null, 204);
+        return response()->json(['message' => 'Category deleted successfully'], 204);
     }
     public function booksByCategory(Category $category)
     {

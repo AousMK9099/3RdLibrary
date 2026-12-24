@@ -10,9 +10,9 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('request_items', function (Blueprint $table) {
+        Schema::create('order_items', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('request_id')->constrained('borrowing_requests')->onDelete('restrict');
+            $table->foreignId('order_id')->constrained('orders')->onDelete('restrict');
             $table->foreignId('book_id')->constrained()->onDelete('restrict');
             $table->integer('quantity');
             $table->date('return_date');
@@ -25,6 +25,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('request_items');
+        Schema::dropIfExists('order_items');
     }
 };

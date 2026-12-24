@@ -34,7 +34,7 @@ class OrdersController extends Controller
         }
 
         $order = Order::create([
-            'user_id' => auth()->user()->id(),
+            'user_id' => auth()->user()->id,
             'location' => $request->input('location'),
         ]);
 

@@ -45,7 +45,7 @@ class BookController extends Controller
     }
     public function search(Request $request)
     {
-        $input = $request->input('query');
+        $input = $request->input('bookName');
         $books = Book::where('name', 'like', '%' . $input . '%')
             ->orWhere('author', 'like', '%' . $input . '%')
             ->get();
@@ -54,7 +54,7 @@ class BookController extends Controller
 
     public function searchByCategory(Request $request, $categoryId)
     {
-        $input = $request->input('query');
+        $input = $request->input('bookName');
         $books = Book::where('category_id', $categoryId)
             ->where('name', 'like', '%' . $input . '%')
             ->orWhere('author', 'like', '%' . $input . '%')
@@ -91,6 +91,7 @@ class BookController extends Controller
      */
     public function destroy(Book $book)
     {
-        //
+        $book->delete();
+        return response()->json(['message' => 'Book deleted successfully'], 204);
     }
 }
