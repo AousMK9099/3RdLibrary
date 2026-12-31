@@ -85,9 +85,10 @@ class ProfilePage extends StatelessWidget {
           TextButton(
               onPressed: () => Navigator.pop(ctx), child: Text(ctx.tr('cancel'))),
           FilledButton(
-            onPressed: () {
+            onPressed: () async {
               if (newC.text.isEmpty) return;
-              final ok = state.changePassword(oldC.text, newC.text);
+              final ok = await state.changePassword(oldC.text, newC.text);
+              if (!ctx.mounted || !context.mounted) return;
               Navigator.pop(ctx);
               ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                   content:
@@ -133,11 +134,12 @@ class ProfilePage extends StatelessWidget {
         // settings card
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-          child: Container(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            decoration: BoxDecoration(
-                color: fill, borderRadius: BorderRadius.circular(16)),
-            child: Column(
+          child: Material(
+            color: fill,
+            borderRadius: BorderRadius.circular(16),
+            child: Padding(
+             padding: const EdgeInsets.symmetric(vertical: 12),
+             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
@@ -187,6 +189,7 @@ class ProfilePage extends StatelessWidget {
                   onTap: state.logout,
                 ),
               ],
+            ),
             ),
           ),
         ),

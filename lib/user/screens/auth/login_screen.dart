@@ -282,6 +282,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               builder: (_) => _AdminLoginFlow(
                                 locale: widget.locale,
                                 isDarkMode: widget.isDarkMode,
+                                onThemeModeChanged: widget.onThemeModeChanged,
+                                onLocaleChanged: widget.onLocaleChanged,
                               ),
                             ),
                           ),
@@ -388,10 +390,14 @@ class _AdminLoginFlow extends StatefulWidget {
   const _AdminLoginFlow({
     required this.locale,
     required this.isDarkMode,
+    required this.onThemeModeChanged,
+    required this.onLocaleChanged,
   });
 
   final Locale locale;
   final bool isDarkMode;
+  final ValueChanged<bool> onThemeModeChanged;
+  final ValueChanged<Locale> onLocaleChanged;
 
   @override
   State<_AdminLoginFlow> createState() => _AdminLoginFlowState();
@@ -406,6 +412,13 @@ class _AdminLoginFlowState extends State<_AdminLoginFlow> {
     _appState = AppState()
       ..setLanguage(widget.locale.languageCode)
       ..setDark(widget.isDarkMode);
+    // Pass the admin's theme and language on to the app.
+    final onTheme = widget.onThemeModeChanged;
+    final onLocale = widget.onLocaleChanged;
+    _appState.addListener(() {
+      onTheme(_appState.isDark);
+      onLocale(_appState.locale);
+    });
   }
 
   @override

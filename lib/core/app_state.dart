@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'models.dart';
@@ -51,7 +53,7 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  bool login(String phone, String password) {
+  FutureOr<bool> login(String phone, String password) {
     if (phone.trim() != adminPhone || password != adminPassword) return false;
     loggedIn = true;
     notifyListeners();
@@ -68,7 +70,7 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  bool changePassword(String oldPassword, String newPassword) {
+  FutureOr<bool> changePassword(String oldPassword, String newPassword) {
     if (oldPassword != adminPassword) return false;
     adminPassword = newPassword;
     notifyListeners();
@@ -211,11 +213,11 @@ class AppState extends ChangeNotifier {
 
   void _seed() {
     books.addAll([
-      Book(id: 'b1', name: 'Pride and Prejudice', category: 'Novels', author: 'Jane Austen', quantity: 6, price: 12.5, description: 'A classic novel about manners and marriage.'),
-      Book(id: 'b2', name: 'Les Misérables', category: 'Novels', author: 'Victor Hugo', quantity: 3, price: 15, description: 'The story of Jean Valjean in 19th century France.'),
-      Book(id: 'b3', name: 'Clean Code', category: 'Programming', author: 'Robert C. Martin', quantity: 4, price: 30, description: 'A handbook of agile software craftsmanship.'),
-      Book(id: 'b4', name: 'Dart in Action', category: 'Programming', author: 'Chris Buckett', quantity: 2, price: 25, description: 'Learn the Dart language and its tooling.'),
-      Book(id: 'b5', name: 'A Brief History of Time', category: 'Science', author: 'Stephen Hawking', quantity: 5, price: 18, description: 'From the Big Bang to black holes.'),
+      Book(id: 'b1', name: 'Pride and Prejudice', category: 'Romance', author: 'Jane Austen', quantity: 6, price: 12.5, description: 'A classic novel about manners and marriage.'),
+      Book(id: 'b2', name: 'Les Misérables', category: 'Fiction', author: 'Victor Hugo', quantity: 3, price: 15, description: 'The story of Jean Valjean in 19th century France.'),
+      Book(id: 'b3', name: 'The Hobbit', category: 'Fantasy', author: 'J. R. R. Tolkien', quantity: 4, price: 30, description: 'A hobbit joins a quest for treasure.'),
+      Book(id: 'b4', name: 'Murder on the Orient Express', category: 'Mystery', author: 'Agatha Christie', quantity: 2, price: 25, description: 'Hercule Poirot solves a murder on a train.'),
+      Book(id: 'b5', name: 'Dune', category: 'Science Fiction', author: 'Frank Herbert', quantity: 5, price: 18, description: 'Politics and survival on a desert planet.'),
       Book(id: 'b6', name: 'Sapiens', category: 'History', author: 'Yuval Noah Harari', quantity: 7, price: 20, description: 'A brief history of humankind.'),
     ]);
 

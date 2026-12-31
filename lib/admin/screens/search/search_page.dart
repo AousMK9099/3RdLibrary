@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/app_state.dart';
+import '../../../core/categories.dart';
 import '../../strings/strings.dart';
 import '../books/book_details_page.dart';
 import '../../widgets/widgets.dart';
@@ -42,8 +43,17 @@ class _SearchPageState extends State<SearchPage> {
           child: Container(
             padding: const EdgeInsetsDirectional.only(start: 12, end: 4),
             decoration: BoxDecoration(
-              border: Border.all(color: scheme.onSurface, width: 1.6),
-              borderRadius: BorderRadius.circular(28),
+              color: scheme.surface,
+              border: Border.all(
+                  color: scheme.primary.withValues(alpha: 0.35), width: 1.4),
+              borderRadius: BorderRadius.circular(26),
+              boxShadow: [
+                BoxShadow(
+                  color: scheme.primary.withValues(alpha: 0.1),
+                  blurRadius: 16,
+                  offset: const Offset(0, 6),
+                ),
+              ],
             ),
             child: Row(
               children: [
@@ -59,7 +69,7 @@ class _SearchPageState extends State<SearchPage> {
                             children: [
                               for (final t in _tags)
                                 InputChip(
-                                  label: Text(t),
+                                  label: Text(context.trCat(t)),
                                   visualDensity: VisualDensity.compact,
                                   onDeleted: () => setState(() => _tags.remove(t)),
                                 ),
@@ -121,9 +131,9 @@ class _SearchPageState extends State<SearchPage> {
             spacing: 8,
             runSpacing: 8,
             children: [
-              for (final c in state.categories)
+              for (final c in bookTags)
                 _TagChip(
-                  label: c,
+                  label: context.trCat(c),
                   selected: _tags.contains(c),
                   onTap: () => setState(() {
                     _tags.contains(c) ? _tags.remove(c) : _tags.add(c);
@@ -182,26 +192,32 @@ class _TagChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 6, 6),
-        decoration: BoxDecoration(
-          color: cardFill(context),
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(label),
-            const SizedBox(width: 6),
-            CircleAvatar(
-              radius: 9,
-              backgroundColor: scheme.onSurface,
-              child: Icon(selected ? Icons.check : Icons.add,
-                  size: 13, color: scheme.surface),
-            ),
-          ],
+    return Material(
+      color: selected
+          ? scheme.primaryContainer
+          : scheme.surfaceContainerHighest,
+      borderRadius: BorderRadius.circular(18),
+      elevation: 2,
+      shadowColor: scheme.primary.withValues(alpha: 0.16),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(18),
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(12, 7, 5, 7),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(label),
+              const SizedBox(width: 4),
+              CircleAvatar(
+                radius: 9,
+                backgroundColor:
+                    selected ? scheme.primary : scheme.onSurfaceVariant,
+                child: Icon(selected ? Icons.check : Icons.add,
+                    size: 14, color: scheme.surface),
+              ),
+            ],
+          ),
         ),
       ),
     );

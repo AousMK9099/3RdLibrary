@@ -23,10 +23,10 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
-    final ok = AppScope.of(context).login(_phone.text, _password.text);
-    if (!ok) {
+    final ok = await AppScope.of(context).login(_phone.text, _password.text);
+    if (!ok && mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(context.tr('invalid_login'))));
     }
