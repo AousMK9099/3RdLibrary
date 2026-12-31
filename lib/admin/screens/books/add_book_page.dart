@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/app_state.dart';
+import '../../../core/categories.dart';
 import '../../strings/strings.dart';
 import '../../../core/models.dart';
 
@@ -99,14 +100,14 @@ class _AddBookPageState extends State<AddBookPage> {final _formKey = GlobalKey<F
                 controller: _category,
                 decoration: deco('category', Icons.category),
                 validator: _required),
-            if (state.categories.isNotEmpty) ...[
+            ...[
               const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
                 children: [
-                  for (final c in state.categories)
+                  for (final c in bookTags)
                     ActionChip(
-                        label: Text(c),
+                        label: Text(context.trCat(c)),
                         onPressed: () => setState(() => _category.text = c)),
                 ],
               ),

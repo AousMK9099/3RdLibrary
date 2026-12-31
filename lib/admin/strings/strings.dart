@@ -27,7 +27,7 @@ const Map<String, Map<String, String>> _strings = {
     'price': 'Price',
     'description': 'Description',
     'save': 'Save',
-    'search': 'Search by book name or category',
+    'search': 'Search',
     'all': 'All',
     'no_books': 'No books found',
     'delete': 'Delete',
@@ -116,7 +116,7 @@ const Map<String, Map<String, String>> _strings = {
     'price': 'السعر',
     'description': 'الوصف',
     'save': 'حفظ',
-    'search': 'ابحث باسم الكتاب أو التصنيف',
+    'search': 'بحث',
     'all': 'الكل',
     'no_books': 'لا توجد كتب',
     'delete': 'حذف',
@@ -184,10 +184,14 @@ const Map<String, Map<String, String>> _strings = {
 
 /// Arabic names for the built-in categories (custom categories stay as typed).
 const Map<String, String> _arCategories = {
-  'Novels': 'روايات',
-  'Programming': 'برمجة',
-  'Science': 'علوم',
+  'Fiction': 'أدب روائي',
+  'Fantasy': 'خيال',
+  'Romance': 'رومانسي',
+  'Mystery': 'غموض',
+  'Science Fiction': 'خيال علمي',
   'History': 'تاريخ',
+  'Biography': 'سيرة ذاتية',
+  'Children': 'أطفال',
 };
 
 extension Tr on BuildContext {
