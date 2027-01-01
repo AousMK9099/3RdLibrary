@@ -68,7 +68,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          strings.text('Checkout'),
+          strings.text('Check Out'),
           style: const TextStyle(fontWeight: FontWeight.w700),
         ),
       ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../../core/app_state.dart';
 import '../../../core/categories.dart';
 import '../../strings/strings.dart';
@@ -13,7 +14,8 @@ class AddBookPage extends StatefulWidget {
   State<AddBookPage> createState() => _AddBookPageState();
 }
 
-class _AddBookPageState extends State<AddBookPage> {final _formKey = GlobalKey<FormState>();
+class _AddBookPageState extends State<AddBookPage> {
+  final _formKey = GlobalKey<FormState>();
   late final TextEditingController _name;
   late final TextEditingController _category;
   late final TextEditingController _authorname;
@@ -35,7 +37,14 @@ class _AddBookPageState extends State<AddBookPage> {final _formKey = GlobalKey<F
 
   @override
   void dispose() {
-    for (final c in [_name, _category, _authorname, _quantity, _price, _briefdescription]) {
+    for (final c in [
+      _name,
+      _category,
+      _authorname,
+      _quantity,
+      _price,
+      _briefdescription,
+    ]) {
       c.dispose();
     }
     super.dispose();
@@ -74,32 +83,34 @@ class _AddBookPageState extends State<AddBookPage> {final _formKey = GlobalKey<F
 
   @override
   Widget build(BuildContext context) {
-    final state = AppScope.of(context);
     final isEdit = widget.book != null;
 
     InputDecoration deco(String key, IconData icon) => InputDecoration(
-          labelText: context.tr(key),
-          prefixIcon: Icon(icon),
-          border: const OutlineInputBorder(),
-        );
+      labelText: context.tr(key),
+      prefixIcon: Icon(icon),
+      border: const OutlineInputBorder(),
+    );
 
     return Scaffold(
       appBar: AppBar(
-          title: Text(context.tr(isEdit ? 'edit_book' : 'add_book'))),
+        title: Text(context.tr(isEdit ? 'edit_book' : 'add_book')),
+      ),
       body: Form(
         key: _formKey,
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
             TextFormField(
-                controller: _name,
-                decoration: deco('book_name', Icons.book),
-                validator: _required),
+              controller: _name,
+              decoration: deco('book_name', Icons.book),
+              validator: _required,
+            ),
             const SizedBox(height: 16),
             TextFormField(
-                controller: _category,
-                decoration: deco('category', Icons.category),
-                validator: _required),
+              controller: _category,
+              decoration: deco('category', Icons.category),
+              validator: _required,
+            ),
             ...[
               const SizedBox(height: 8),
               Wrap(
@@ -107,16 +118,18 @@ class _AddBookPageState extends State<AddBookPage> {final _formKey = GlobalKey<F
                 children: [
                   for (final c in bookTags)
                     ActionChip(
-                        label: Text(context.trCat(c)),
-                        onPressed: () => setState(() => _category.text = c)),
+                      label: Text(context.trCat(c)),
+                      onPressed: () => setState(() => _category.text = c),
+                    ),
                 ],
               ),
             ],
             const SizedBox(height: 16),
             TextFormField(
-                controller: _authorname,
-                decoration: deco('author', Icons.person),
-                validator: _required),
+              controller: _authorname,
+              decoration: deco('author', Icons.person),
+              validator: _required,
+            ),
             const SizedBox(height: 16),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -129,7 +142,9 @@ class _AddBookPageState extends State<AddBookPage> {final _formKey = GlobalKey<F
                     validator: (v) {
                       if (_required(v) != null) return context.tr('required');
                       final n = int.tryParse(v!.trim());
-                      return (n == null || n < 0) ? context.tr('invalid_number') : null;
+                      return (n == null || n < 0)
+                          ? context.tr('invalid_number')
+                          : null;
                     },
                   ),
                 ),
@@ -137,31 +152,34 @@ class _AddBookPageState extends State<AddBookPage> {final _formKey = GlobalKey<F
                 Expanded(
                   child: TextFormField(
                     controller: _price,
-                    keyboardType:
-                        const TextInputType.numberWithOptions(decimal: true),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     decoration: deco('price', Icons.attach_money),
                     validator: (v) {
                       if (_required(v) != null) return context.tr('required');
                       final n = double.tryParse(v!.trim());
-                      return (n == null || n < 0) ? context.tr('invalid_number') : null;
+                      return (n == null || n < 0)
+                          ? context.tr('invalid_number')
+                          : null;
                     },
                   ),
                 ),
               ],
             ),
-             SizedBox(height: 16),
+            SizedBox(height: 16),
             TextFormField(
               controller: _briefdescription,
               maxLines: 4,
               decoration: deco('description', Icons.notes),
               validator: _required,
             ),
-             SizedBox(height: 24),
+            SizedBox(height: 24),
             SizedBox(
               height: 48,
               child: FilledButton.icon(
                 onPressed: _save,
-                icon:  Icon(Icons.save),
+                icon: Icon(Icons.save),
                 label: Text(context.tr('save')),
               ),
             ),
